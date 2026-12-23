@@ -122,6 +122,7 @@ import io.github.mangi.eta.ui.screens.projects.MoveToProjectSheet
 import io.github.mangi.eta.ui.screens.projects.ProjectEditorSheet
 import io.github.mangi.eta.ui.screens.projects.ProjectEmptyChatState
 import io.github.mangi.eta.ui.screens.settings.AssistantOverlaySettingsScreen
+import io.github.mangi.eta.ui.screens.settings.NavigationBarSettingsScreen
 import io.github.mangi.eta.ui.screens.settings.ConversationTitleSettingsScreen
 import io.github.mangi.eta.ui.screens.skills.AgentSkillsScreen
 import io.github.mangi.eta.ui.screens.subagent.SubagentSettingsScreen
@@ -938,6 +939,9 @@ fun AgentAppRoot(
         }
         secondaryEntry<AppRoute.AppearanceSettings>(swipeDismiss, showTopBarBackButton) {
             AppearanceSettingsScreen(onBack = onPop)
+        }
+        secondaryEntry<AppRoute.NavigationBarSettings>(swipeDismiss, showTopBarBackButton) {
+            NavigationBarSettingsScreen(onBack = onPop)
         }
         secondaryEntry<AppRoute.DataBackup>(swipeDismiss, showTopBarBackButton) {
             DataBackupScreen(
@@ -1892,6 +1896,7 @@ internal fun AppRoute.isSettingsDetailRoute(): Boolean = when (this) {
     AppRoute.Permissions,
     AppRoute.SystemEnhance,
     AppRoute.AppearanceSettings,
+    AppRoute.NavigationBarSettings,
     AppRoute.SpeechSettings,
     AppRoute.SpeechRecognition,
     AppRoute.SpeechSynthesis,

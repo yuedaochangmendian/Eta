@@ -39,6 +39,29 @@ internal object Prefs {
         const val ASSISTANT_AUTO_CONFIG = "assistant_auto_config"
         const val GESTURE_BAR_CIRCLE_TO_SEARCH = "gesture_bar_circle_to_search"
         const val DOUBLE_FINGER_CIRCLE_TO_SEARCH = "double_finger_circle_to_search"
+
+        // 导航小横条外观、显示场景与长按时间（移植自 ColorOS-Enhance / ColorOS++，MIT）。
+        const val NAV_APPEARANCE_ENABLED = "appearance_enabled"
+        const val NAV_LENGTH = "handle_length_percent"
+        const val NAV_THICKNESS = "handle_thickness_percent"
+        const val NAV_BOTTOM_OFFSET = "handle_bottom_offset_tenths_dp"
+        const val NAV_COLOR_ON_DARK = "handle_color_on_dark"
+        const val NAV_COLOR_ON_LIGHT = "handle_color_on_light"
+        const val NAV_OPACITY_ENABLED = "handle_opacity_enabled"
+        const val NAV_IDLE_OPACITY = "handle_idle_opacity_percent"
+        const val NAV_ACTIVE_OPACITY = "handle_active_opacity_percent"
+        const val NAV_IDLE_DELAY = "handle_idle_delay_tenths_seconds"
+        const val NAV_OPACITY_ANIMATION = "handle_opacity_animation"
+        const val NAV_HIDE_HOME = "hide_handle_on_home"
+        const val NAV_HIDE_PANEL = "hide_navigation_handle"
+        const val NAV_HIDE_RECENTS = "hide_handle_on_recents"
+        const val NAV_SHOW_LOCKSCREEN = "show_handle_on_lockscreen"
+        const val NAV_TRANSPARENT_BACKGROUND = "transparent_background"
+        const val NAV_BOTTOM_INSET_ENABLED = "bottom_inset_enabled"
+        const val NAV_BOTTOM_INSET_MODE = "bottom_inset_global_mode"
+        const val NAV_BOTTOM_INSET_DP = "bottom_inset_dp"
+        const val NAV_OCR_HOLD_ENABLED = "ocr_handle_hold_enabled"
+        const val NAV_OCR_HOLD_MS = "ocr_handle_hold_ms"
         const val AGENT_TERMINAL_TOOLS = "agent_terminal_tools"
         const val AGENT_BROWSER_TOOLS = "agent_browser_tools"
         const val AGENT_DEVICE_DIRECT_TOOLS = "agent_device_direct_tools"
@@ -58,6 +81,16 @@ internal object Prefs {
             ASSISTANT_AUTO_CONFIG to false,
             GESTURE_BAR_CIRCLE_TO_SEARCH to true,
             DOUBLE_FINGER_CIRCLE_TO_SEARCH to false,
+            NAV_APPEARANCE_ENABLED to false,
+            NAV_OPACITY_ENABLED to false,
+            NAV_OPACITY_ANIMATION to true,
+            NAV_HIDE_HOME to false,
+            NAV_HIDE_PANEL to false,
+            NAV_HIDE_RECENTS to false,
+            NAV_SHOW_LOCKSCREEN to false,
+            NAV_TRANSPARENT_BACKGROUND to false,
+            NAV_BOTTOM_INSET_ENABLED to false,
+            NAV_OCR_HOLD_ENABLED to false,
             AGENT_TERMINAL_TOOLS to true,
             AGENT_BROWSER_TOOLS to true,
             AGENT_DEVICE_DIRECT_TOOLS to true,
@@ -129,8 +162,28 @@ internal object Prefs {
         return preferences?.getBoolean(key, default) ?: default
     }
 
-    fun getString(key: String): String {
-        return remote?.getString(key, "") ?: ""
+    fun getString(key: String, defaultValue: String = ""): String {
+        return runCatching { remote?.getString(key, defaultValue) }.getOrNull() ?: defaultValue
+    }
+
+    fun getInt(key: String, defaultValue: Int): Int {
+        return runCatching { remote?.getInt(key, defaultValue) }.getOrNull() ?: defaultValue
+    }
+
+    fun getBoolean(key: String, defaultValue: Boolean): Boolean {
+        return runCatching { remote?.getBoolean(key, defaultValue) }.getOrNull() ?: defaultValue
+    }
+
+    /** 从配置快照读取布尔开关，缺失或类型不符时回退统一默认值。 */
+    fun isEnabledValue(values: Map<String, *>, key: String): Boolean {
+        val default = Keys.BOOLEAN_DEFAULTS[key] ?: true
+        return values[key] as? Boolean ?: default
+    }
+
+    /** 当前进程持有的远程配置快照；用于按功能自己的校验规则解析复合配置。 */
+    fun snapshot(): Map<String, *> {
+        val preferences = remote ?: return emptyMap<String, Any>()
+        return runCatching { preferences.all }.getOrNull() ?: emptyMap<String, Any>()
     }
 
     fun defaultReasoningEffort(

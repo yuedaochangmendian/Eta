@@ -635,6 +635,12 @@ private fun SettingsPageContent(
                         title = stringResource(R.string.ui_long_press_with_two_fingers_to_trigger_a_circle_sear_ab597a),
                         key = Prefs.Keys.DOUBLE_FINGER_CIRCLE_TO_SEARCH,
                     )
+                    ArrowPreference(
+                        title = stringResource(R.string.navigation_bar_settings_title),
+                        summary = stringResource(R.string.navigation_bar_settings_summary),
+                        onClick = { onNavigate(AppRoute.NavigationBarSettings) },
+                        holdDownState = selectedRoute.matchesSettingsEntry(AppRoute.NavigationBarSettings),
+                    )
                 }
             }
         }
@@ -860,6 +866,7 @@ private fun AppRoute.settingsMasterEntry(): AppRoute? = when (this) {
     -> AppRoute.LinuxEnvironment
 
     AppRoute.AppearanceSettings -> AppRoute.AppearanceSettings
+    AppRoute.NavigationBarSettings -> AppRoute.NavigationBarSettings
 
     AppRoute.SpeechSettings,
     AppRoute.SpeechRecognition,

@@ -1,5 +1,6 @@
 package io.github.mangi.eta.hook.system
 
+import io.github.mangi.eta.hook.navigation.NavigationHooks
 import io.github.mangi.eta.hook.support.HookSupport
 import io.github.mangi.eta.hook.support.HookInstallation
 import io.github.mangi.eta.hook.support.HookRegistrar
@@ -29,55 +30,59 @@ internal object SystemUiHooks {
         classLoader: ClassLoader
     ): HookInstallation {
         val hooks = HookRegistrar(module, rootLogger, "SystemUI")
-        val logger = hooks.logger
         return hooks.install {
             systemUiClassLoader = classLoader
-            val businessClass = HookSupport.findClassOrNull(classLoader, ModuleConfig.OCR_BUSINESS_CLASS)
-            val onLongPressedMethod = businessClass?.let {
-                HookSupport.findMethod(it, "onLongPressed")
-            }
-            if (onLongPressedMethod == null) {
-                hooks.missing(
-                    id = "systemui.ocr-long-press",
-                    description = "OplusOcrScreenBusiness.onLongPressed",
-                    detail = "未找到 OplusOcrScreenBusiness.onLongPressed()"
-                )
-                return@install
-            }
+            hookOcrLongPress(hooks, classLoader)
+            NavigationHooks.install(hooks, classLoader)
+        }
+    }
 
-            hooks.intercept(
+    private fun hookOcrLongPress(hooks: HookRegistrar, classLoader: ClassLoader) {
+        val businessClass = HookSupport.findClassOrNull(classLoader, ModuleConfig.OCR_BUSINESS_CLASS)
+        val onLongPressedMethod = businessClass?.let {
+            HookSupport.findMethod(it, "onLongPressed")
+        }
+        if (onLongPressedMethod == null) {
+            hooks.missing(
                 id = "systemui.ocr-long-press",
-                executable = onLongPressedMethod,
-                description = "OplusOcrScreenBusiness.onLongPressed"
-            ) { chain ->
-                // 开关关闭则走原 OCR 逻辑。
-                if (!Prefs.isEnabled(Prefs.Keys.GESTURE_BAR_CIRCLE_TO_SEARCH)) {
-                    return@intercept chain.proceed()
-                }
-                val context = resolveContext(chain.getThisObject())
-                if (context == null) {
-                    logger.warnThrottled("systemui_context") {
-                        "SystemUI 无法取得 Context，回退原 OCR 逻辑"
-                    }
-                    return@intercept chain.proceed()
-                }
+                description = "OplusOcrScreenBusiness.onLongPressed",
+                detail = "未找到 OplusOcrScreenBusiness.onLongPressed()"
+            )
+            return
+        }
 
-                if (!CircleToSearchInvoker.isAvailable(
-                        context,
-                        logger,
-                        "SystemUI",
-                        "回退原 OCR 逻辑"
-                    )
-                ) {
-                    return@intercept chain.proceed()
+        hooks.intercept(
+            id = "systemui.ocr-long-press",
+            executable = onLongPressedMethod,
+            description = "OplusOcrScreenBusiness.onLongPressed"
+        ) { chain ->
+            // 开关关闭则走原 OCR 逻辑。
+            if (!Prefs.isEnabled(Prefs.Keys.GESTURE_BAR_CIRCLE_TO_SEARCH)) {
+                return@intercept chain.proceed()
+            }
+            val context = resolveContext(chain.getThisObject())
+            if (context == null) {
+                hooks.logger.warnThrottled("systemui_context") {
+                    "SystemUI 无法取得 Context，回退原 OCR 逻辑"
                 }
+                return@intercept chain.proceed()
+            }
 
-                if (CircleToSearchInvoker.trigger(logger, "SystemUI")) {
-                    performOriginalLongPressHaptic(context, logger)
-                    null
-                } else {
-                    chain.proceed()
-                }
+            if (!CircleToSearchInvoker.isAvailable(
+                    context,
+                    hooks.logger,
+                    "SystemUI",
+                    "回退原 OCR 逻辑"
+                )
+            ) {
+                return@intercept chain.proceed()
+            }
+
+            if (CircleToSearchInvoker.trigger(hooks.logger, "SystemUI")) {
+                performOriginalLongPressHaptic(context, hooks.logger)
+                null
+            } else {
+                chain.proceed()
             }
         }
     }

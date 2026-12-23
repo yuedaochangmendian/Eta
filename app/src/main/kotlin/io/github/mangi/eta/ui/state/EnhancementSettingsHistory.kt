@@ -17,6 +17,12 @@ internal class EnhancementSettingsHistory(context: Context) {
             Prefs.Keys.BOOLEAN_DEFAULTS.filterKeys { it !in Prefs.Keys.LOCAL_AGENT_KEYS }.forEach { (key, default) ->
                 putBoolean(key, preferences.getBoolean(key, default))
             }
+            NAV_INT_DEFAULTS.forEach { (key, default) ->
+                putInt(key, preferences.getInt(key, default))
+            }
+            NAV_STRING_KEYS.forEach { key ->
+                putString(key, preferences.getString(key, "").orEmpty())
+            }
             putString(Prefs.Keys.POWER_KEY_ASSISTANT_TARGET, Prefs.powerAssistantTarget(preferences).persistedValue)
         }.apply()
     }
@@ -31,5 +37,35 @@ internal class EnhancementSettingsHistory(context: Context) {
 
     fun recordCommittedTarget(target: PowerAssistantTarget) {
         snapshot.edit().putString(Prefs.Keys.POWER_KEY_ASSISTANT_TARGET, target.persistedValue).apply()
+    }
+
+    fun intValue(key: String, default: Int): Int = snapshot.getInt(key, default)
+
+    fun stringValue(key: String, default: String): String = snapshot.getString(key, default) ?: default
+
+    fun recordCommittedInt(key: String, value: Int) {
+        snapshot.edit().putInt(key, value).apply()
+    }
+
+    fun recordCommittedString(key: String, value: String) {
+        snapshot.edit().putString(key, value).apply()
+    }
+
+    private companion object {
+        val NAV_INT_DEFAULTS = mapOf(
+            Prefs.Keys.NAV_LENGTH to 100,
+            Prefs.Keys.NAV_THICKNESS to 100,
+            Prefs.Keys.NAV_BOTTOM_OFFSET to 0,
+            Prefs.Keys.NAV_IDLE_OPACITY to 65,
+            Prefs.Keys.NAV_ACTIVE_OPACITY to 100,
+            Prefs.Keys.NAV_IDLE_DELAY to 20,
+            Prefs.Keys.NAV_BOTTOM_INSET_MODE to 0,
+            Prefs.Keys.NAV_BOTTOM_INSET_DP to 0,
+            Prefs.Keys.NAV_OCR_HOLD_MS to 800,
+        )
+        val NAV_STRING_KEYS = listOf(
+            Prefs.Keys.NAV_COLOR_ON_DARK,
+            Prefs.Keys.NAV_COLOR_ON_LIGHT,
+        )
     }
 }
