@@ -761,6 +761,9 @@ private fun SwitchPref(
             if (putBooleanSync(targetPrefs, key, value)) {
                 checked = value
                 history.recordCommittedBoolean(key, value)
+                if (key == Prefs.Keys.GESTURE_BAR_CIRCLE_TO_SEARCH) {
+                    putIntSync(targetPrefs, Prefs.Keys.NAV_OCR_ACTION, if (value) 1 else 0)
+                }
                 if (key in Prefs.Keys.LOCAL_AGENT_KEYS) {
                     Prefs.reconcileAgentPreferences(EtaApp.serviceInstance)
                 }
@@ -796,6 +799,13 @@ private fun putStringSync(
     value: String,
 ): Boolean =
     runCatching { prefs.edit().putString(key, value).commit() }.getOrDefault(false)
+
+private fun putIntSync(
+    prefs: SharedPreferences,
+    key: String,
+    value: Int,
+): Boolean =
+    runCatching { prefs.edit().putInt(key, value).commit() }.getOrDefault(false)
 
 @Composable
 private fun PowerAssistantTarget.displayName(): String =

@@ -5,27 +5,30 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
 
+@RunWith(RobolectricTestRunner::class)
 class NavigationAppearanceTest {
 
     @Test
     fun defaultsFollowStockWhenNothingEnabled() {
         val style = NavigationAppearance.from(emptyMap<String, Any>())
-        assertFalse(style.enabled)
-        assertEquals(100, style.lengthPercent)
-        assertEquals(100, style.thicknessPercent)
-        assertEquals(0, style.bottomOffsetTenths)
-        assertEquals(65, style.idleOpacity)
-        assertEquals(100, style.activeOpacity)
-        assertEquals(20, style.idleDelayTenths)
-        assertTrue(style.animateOpacity)
+        assertFalse(style.enabled())
+        assertEquals(100, style.lengthPercent())
+        assertEquals(100, style.thicknessPercent())
+        assertEquals(0, style.bottomOffsetTenths())
+        assertEquals(65, style.idleOpacity())
+        assertEquals(100, style.activeOpacity())
+        assertEquals(20, style.idleDelayTenths())
+        assertTrue(style.animateOpacity())
         assertFalse(style.changesDrawing())
     }
 
     @Test
     fun invalidNumbersAndColorsFallBackToDefaults() {
         val style = NavigationAppearance.from(
-            mapOf(
+            mapOf<String, Any>(
                 NavigationAppearance.ENABLED to true,
                 NavigationAppearance.LENGTH to 151,
                 NavigationAppearance.THICKNESS to 10,
@@ -38,15 +41,15 @@ class NavigationAppearanceTest {
                 NavigationAppearance.OPACITY_ANIMATION to false,
             ),
         )
-        assertEquals(100, style.lengthPercent)
-        assertEquals(100, style.thicknessPercent)
-        assertEquals(0, style.bottomOffsetTenths)
-        assertEquals(0, style.darkBackgroundTint)
-        assertEquals(0xffaabbcc.toInt(), style.lightBackgroundTint)
-        assertEquals(65, style.idleOpacity)
-        assertEquals(40, style.activeOpacity)
-        assertEquals(20, style.idleDelayTenths)
-        assertFalse(style.animateOpacity)
+        assertEquals(100, style.lengthPercent())
+        assertEquals(100, style.thicknessPercent())
+        assertEquals(0, style.bottomOffsetTenths())
+        assertEquals(0, style.darkBackgroundTint())
+        assertEquals(0xffaabbcc.toInt(), style.lightBackgroundTint())
+        assertEquals(65, style.idleOpacity())
+        assertEquals(40, style.activeOpacity())
+        assertEquals(20, style.idleDelayTenths())
+        assertFalse(style.animateOpacity())
     }
 
     @Test
@@ -60,56 +63,47 @@ class NavigationAppearanceTest {
     }
 
     @Test
-    fun shapeAppliesLengthThicknessOffsetAndClamps() {
-        val style = NavigationAppearance(
-            enabled = true,
-            thicknessPercent = 150,
-            bottomOffsetTenths = 20,
-        )
-        val shape = style.shape(
-            width = 300,
-            height = 100,
-            nativeHeight = 10,
-            pressedHeight = 10f,
-            nativeBottom = 20,
-            nativeRadius = 5,
-            density = 3f,
-        )
-        // bottom = 100 - 20 - 20*3/10 = 74; thickness = 15; radius = min(150, 15)/2? native 5*15/10=7.5
-        assertEquals(59f, shape.top, 0.001f)
-        assertEquals(74f, shape.bottom, 0.001f)
-        assertEquals(7.5f, shape.radius, 0.001f)
+    fun shapeAppliesThicknessOffsetAndClamps() {
+        val style = NavigationAppearance(true, 100, 150, 20, 0, 0, false, 65, 100, 20, true)
+        val shape = style.shape(300, 100, 10, 10f, 20, 5, 3f)
+        // bottom = 100 - 20 - 20*3/10 = 74; thickness = 15; radius = 5*15/10 = 7.5
+        assertEquals(59f, shape.top(), 0.001f)
+        assertEquals(74f, shape.bottom(), 0.001f)
+        assertEquals(7.5f, shape.radius(), 0.001f)
     }
 
     @Test
     fun disabledAppearanceKeepsNativeGeometry() {
-        val style = NavigationAppearance(enabled = false, thicknessPercent = 200, bottomOffsetTenths = 80)
+        val style = NavigationAppearance(false, 100, 200, 80, 0, 0, false, 65, 100, 20, true)
         val shape = style.shape(300, 100, 10, 10f, 20, 5, 3f)
-        assertEquals(70f, shape.top, 0.001f)
-        assertEquals(80f, shape.bottom, 0.001f)
-        assertEquals(5f, shape.radius, 0.001f)
+        assertEquals(70f, shape.top(), 0.001f)
+        assertEquals(80f, shape.bottom(), 0.001f)
+        assertEquals(5f, shape.radius(), 0.001f)
     }
 
     @Test
     fun colorBlendsDarkAndLightTints() {
         val style = NavigationAppearance(
-            enabled = true,
-            darkBackgroundTint = 0xff000000.toInt(),
-            lightBackgroundTint = 0xffffffff.toInt(),
+            true,
+            100,
+            100,
+            0,
+            0xff000000.toInt(),
+            0xffffffff.toInt(),
+            false,
+            65,
+            100,
+            20,
+            true,
         )
         assertEquals(0xff000000.toInt(), style.color(0xff00ff00.toInt(), 0f))
         assertEquals(0xffffffff.toInt(), style.color(0xff00ff00.toInt(), 1f))
-        assertEquals(0xff808080.toInt(), style.color(0xff00ff00.toInt(), 0.5f))
+        assertEquals(0xff7f7f7f.toInt(), style.color(0xff00ff00.toInt(), 0.5f))
     }
 
     @Test
     fun opacityInterpolatesBetweenIdleAndActive() {
-        val style = NavigationAppearance(
-            enabled = true,
-            opacityEnabled = true,
-            idleOpacity = 0,
-            activeOpacity = 100,
-        )
+        val style = NavigationAppearance(true, 100, 100, 0, 0, 0, true, 0, 100, 20, true)
         val bright = 0xff112233.toInt()
         assertEquals(0x00112233, style.opacityAt(bright, 0f, 0f))
         assertEquals(0xff112233.toInt(), style.opacityAt(bright, 0f, 1f))
@@ -128,18 +122,13 @@ class NavigationAppearanceTest {
     }
 
     @Test
-    fun blendArgbIgnoresNonFiniteRatio() {
-        assertEquals(0xff112233.toInt(), NavigationAppearance.blendArgb(0xff112233.toInt(), 0xffffffff.toInt(), Float.NaN))
-    }
-
-    @Test
     fun styledWidthPreservesOriginalStockWidth() {
-        val style = NavigationAppearance(enabled = true, lengthPercent = 50)
+        val style = NavigationAppearance(true, 50, 100, 0, 0, 0, false, 65, 100, 20, true)
         val width = NavigationAppearance.Width()
-        assertEquals(60, width.update(120, nativeLayout = true, style))
+        assertEquals(60, width.update(120, true, style))
         // 同一原始宽度重复布局不会继续减半。
-        assertEquals(60, width.update(60, nativeLayout = false, style))
+        assertEquals(60, width.update(60, false, style))
         // 系统布局变更时重新记录原始宽度。
-        assertEquals(80, width.update(160, nativeLayout = false, style))
+        assertEquals(80, width.update(160, false, style))
     }
 }

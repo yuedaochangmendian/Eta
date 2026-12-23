@@ -17,7 +17,6 @@ import io.github.mangi.eta.hook.google.GoogleEligibilityHooks
 import io.github.mangi.eta.hook.hyperos.HyperOsLauncherHooks
 import io.github.mangi.eta.hook.hyperos.HyperOsScreenSearchHooks
 import io.github.mangi.eta.hook.system.SystemServerHooks
-import io.github.mangi.eta.hook.system.SystemUiHooks
 
 class ModuleMain : XposedModule() {
 
@@ -56,12 +55,6 @@ class ModuleMain : XposedModule() {
             in ModuleConfig.XIAOMI_LAUNCHER_PACKAGES -> {
                 if (param.isFirstPackage && currentProcessName == param.packageName) {
                     recordInstallation(HyperOsLauncherHooks.install(this, logger, param.classLoader))
-                }
-            }
-
-            ModuleConfig.SYSTEM_UI_PACKAGE -> {
-                if (currentProcessName == ModuleConfig.SYSTEM_UI_PACKAGE) {
-                    recordInstallation(SystemUiHooks.install(this, logger, param.classLoader))
                 }
             }
 
@@ -117,7 +110,6 @@ class ModuleMain : XposedModule() {
         if (param.isSystemServer) return true
         val processName = param.processName
         return processName in ModuleConfig.XIAOMI_LAUNCHER_PACKAGES ||
-            processName == ModuleConfig.SYSTEM_UI_PACKAGE ||
             isPackageProcess(processName, ModuleConfig.GOOGLE_PACKAGE) ||
             isPackageProcess(processName, ModuleConfig.COLOR_DIRECT_PACKAGE) ||
             processName == ModuleConfig.COLOROS_MEMORY_PACKAGE ||

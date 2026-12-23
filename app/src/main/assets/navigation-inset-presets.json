@@ -1,0 +1,264 @@
+{
+  "bin.mt.plus": {
+    "dp": 0,
+    "markers": []
+  },
+  "cn.gov.tax.its": {
+    "dp": 0,
+    "markers": []
+  },
+  "cn.hsa.app": {
+    "dp": 0,
+    "markers": [],
+    "activities": {
+      "cn.hsa.app.home.ui.HomeActivity": -1
+    }
+  },
+  "com.alibaba.android.rimet": {
+    "dp": 0,
+    "markers": [],
+    "activities": {
+      "com.alibaba.android.rimet.biz.LaunchHomeActivity": -1,
+      "com.alibaba.android.dingtalkim.activities.ChatMsgActivity": -1
+    }
+  },
+  "com.android.bankabc": {
+    "dp": 0,
+    "markers": [],
+    "activities": {
+      "com.android.bankabc.MainActivity": -1
+    }
+  },
+  "com.android.vending": {
+    "dp": 0,
+    "markers": [],
+    "activities": {
+      "com.google.android.finsky.activities.MainActivity": 0
+    }
+  },
+  "com.cainiao.wireless": {
+    "dp": 0,
+    "markers": [],
+    "activities": {
+      "com.cainiao.wireless.homepage.view.activity.HomePageActivity": -1
+    }
+  },
+  "com.ct.client": {
+    "dp": 0,
+    "markers": [],
+    "activities": {
+      "com.ct.client.activity.MainActivity": -1
+    }
+  },
+  "com.eg.android.AlipayGphone": {
+    "dp": -1,
+    "markers": [],
+    "activities": {
+      "com.alipay.mobile.antcardsdk.cardapp.CSPushActivity": 0,
+      "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity": 0,
+      "com.alipay.android.phone.msgboxapp.ui.activity.MBoxPortraitTabPageActivity": 0,
+      "com.alipay.android.phone.businesscommon.globalsearch.ui.MainSearchActivity": 0,
+      "com.alipay.android.phone.discovery.envelope.mine.AllCouponList": 0
+    }
+  },
+  "com.fiberhome.terminal": {
+    "dp": 0,
+    "markers": [],
+    "activities": {
+      "com.fiberhome.terminal.device.FiberHomeDeviceActivity": -1
+    }
+  },
+  "com.google.android.youtube": {
+    "dp": 0,
+    "markers": []
+  },
+  "com.heytap.health": {
+    "dp": 0,
+    "markers": [],
+    "activities": {
+      "com.heytap.health.main.MainActivity": -1
+    }
+  },
+  "com.jingdong.app.mall": {
+    "dp": 0,
+    "markers": [],
+    "activities": {
+      "com.jingdong.app.mall.MainFrameActivity": -1,
+      "com.jd.lib.settlement.taro.activity.SettlementFillOrderTaroActivity": -1
+    }
+  },
+  "com.mcdonalds.gma.cn": {
+    "dp": 0,
+    "markers": [],
+    "activities": {
+      "com.mcdonalds.gma.cn.activity.MainActivity": -1
+    }
+  },
+  "com.microsoft.emmx": {
+    "dp": -1,
+    "markers": [],
+    "activities": {
+      "org.chromium.chrome.browser.edge_settings.EdgeSettingsActivity": 0,
+      "com.microsoft.ruby.Main": 0
+    }
+  },
+  "com.omarea.vtools": {
+    "dp": 0,
+    "markers": []
+  },
+  "com.oppo.store": {
+    "dp": -2,
+    "markers": [],
+    "activities": {
+      "com.heytap.store.business.rn.ui.RNActivity": 0,
+      "com.heytap.store.business.personal.setting.SettingActivity": 0
+    }
+  },
+  "com.oray.sunlogin": {
+    "dp": -1,
+    "markers": [],
+    "defaultFooterFill": true
+  },
+  "com.phoenix.read": {
+    "dp": 0,
+    "markers": []
+  },
+  "com.quark.browser": {
+    "dp": 0,
+    "markers": []
+  },
+  "com.sankuai.meituan": {
+    "dp": 0,
+    "markers": [],
+    "activities": {
+      "com.meituan.android.pt.homepage.activity.MainActivity": -1
+    }
+  },
+  "com.ss.android.article.news": {
+    "dp": 0,
+    "markers": [],
+    "activities": {
+      "com.ss.android.article.news.activity.MainActivity": -1,
+      "com.larus.bmhome.chat.ChatActivity": -1
+    }
+  },
+  "com.ss.android.lark": {
+    "dp": 0,
+    "markers": [],
+    "activities": {
+      "com.ss.android.lark.main.app.MainActivity": -1,
+      "com.ss.android.lark.chatwindow.ChatWindowActivity": -1,
+      "com.ss.android.lark.maintab.launcher.NavLauncherV2Activity": -1
+    }
+  },
+  "com.ss.android.ugc.aweme": {
+    "dp": 0,
+    "markers": [],
+    "activities": {
+      "com.ss.android.ugc.aweme.splash.SplashActivity": -1,
+      "com.ss.android.ugc.aweme.main.MainActivity": -1,
+      "com.bytedance.ies.ugc.aweme.photos.detail.flow.page.FlowPageActivity": -1,
+      "com.ss.android.ugc.aweme.detail.ultra.ui.UltraDetailActivity": -1
+    }
+  },
+  "com.taobao.idlefish": {
+    "dp": 0,
+    "markers": [],
+    "activities": {
+      "com.taobao.idlefish.maincontainer.activity.MainActivity": -1,
+      "com.taobao.idlefish.detail.DetailActivity": -1
+    }
+  },
+  "com.taobao.taobao": {
+    "dp": 0,
+    "markers": [],
+    "activities": {
+      "com.taobao.android.detail.alittdetail.TTDetailActivity": -1,
+      "com.taobao.search.uniform.SearchActivity": 12,
+      "com.taobao.tao.welcome.Welcome": -1
+    }
+  },
+  "com.tencent.mm": {
+    "dp": -1,
+    "markers": [],
+    "activities": {
+      "com.tencent.mm.plugin.brandservice.ui.flutter.BizFlutterTLFlutterViewActivity": 0,
+      "com.tencent.mm.ui.brandservice.BrandServiceTimelineUI": 0,
+      "com.tencent.mm.plugin.flutter.ui.MMFlutterViewActivity": 0,
+      "com.tencent.mm.plugin.webview.ui.tools.MMWebViewUI": 0,
+      "com.tencent.mm.plugin.lite.ui.WxaLiteAppLiteUI": 0,
+      "com.tencent.mm.ui.vas.VASCommonActivity": 0,
+      "com.tencent.mm.plugin.textstatus.ui.TextStatusDoWhatActivityV2": 0,
+      "com.tencent.mm.plugin.scanner.ui.BaseScanUI": 0,
+      "com.tencent.mm.plugin.gallery.ui.AlbumPreviewUI": 0,
+      "com.tencent.mm.plugin.gallery.ui.SmartGalleryUI": 0,
+      "com.tencent.mm.plugin.appbrand.ui.AppBrandPluginUI": 0,
+      "com.tencent.mm.framework.app.UIPageFragmentActivity": 0
+    }
+  },
+  "com.tencent.mobileqq": {
+    "dp": 0,
+    "markers": [],
+    "activities": {
+      "com.tencent.mobileqq.activity.SplashActivity": -1
+    }
+  },
+  "com.tencent.wework": {
+    "dp": 0,
+    "markers": [],
+    "activities": {
+      "com.tencent.wework.launch.WwMainActivity": -1,
+      "com.tencent.wework.msg.controller.ExternalGroupMessageListActivity": -1
+    }
+  },
+  "com.tmri.app.main": {
+    "dp": 0,
+    "markers": [],
+    "activities": {
+      "com.tmri.app.ui.activity.main.MainTabHostNewActivity": -1
+    }
+  },
+  "com.umetrip.android.msky.app": {
+    "dp": 0,
+    "markers": [],
+    "activities": {
+      "com.umetrip.android.msky.homepage.activity.UmeHomeActivity": -1
+    }
+  },
+  "com.xunmeng.pinduoduo": {
+    "dp": 0,
+    "markers": [],
+    "activities": {
+      "com.xunmeng.pinduoduo.ui.activity.MainFrameActivity": -1,
+      "com.xunmeng.pinduoduo.activity.NewPageActivity": 0
+    }
+  },
+  "com.yek.android.kfc.activitys": {
+    "dp": 0,
+    "markers": []
+  },
+  "com.zhihu.android": {
+    "dp": 0,
+    "markers": [],
+    "activities": {
+      "com.zhihu.android.app.ui.activity.MainActivity": -1,
+      "com.zhihu.android.feature.short_container_feature.ui.ShortContainerHostActivity": -1,
+      "com.zhihu.android.comment.ui.activity.EdgeToEdgeCommentListActivity": -1
+    }
+  },
+  "tv.danmaku.bili": {
+    "dp": 0,
+    "markers": [],
+    "activities": {
+      "tv.danmaku.bili.MainActivityV2": -1,
+      "com.bilibili.video.story.StoryTransparentActivity": -1
+    }
+  },
+  "youqu.android.todesk": {
+    "dp": 0,
+    "markers": [],
+    "activities": {
+      "youqu.android.todesk.activity.MainActivity": -1
+    }
+  }
+}

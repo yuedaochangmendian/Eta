@@ -27,6 +27,7 @@
 -keep,allowoptimization,allowobfuscation class io.github.mangi.eta.ModuleMain {
     public <init>();
 }
+-keep class io.github.mangi.eta.hook.navigation.NavigationFollowModule { *; }
 
 # R8 默认规则已覆盖 Compose 运行时；Miuix 图标是普通 Kotlin 代码，允许 R8 裁掉未使用图标。
 # -dontwarn 仅抑制 KMP 依赖在 Android 侧可能出现的可选平台 warning，不阻止裁剪。

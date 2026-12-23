@@ -41,6 +41,7 @@ internal object Prefs {
         const val DOUBLE_FINGER_CIRCLE_TO_SEARCH = "double_finger_circle_to_search"
 
         // 导航小横条外观、显示场景与长按时间（移植自 ColorOS-Enhance / ColorOS++，MIT）。
+        const val NAV_ENABLED = "enabled"
         const val NAV_APPEARANCE_ENABLED = "appearance_enabled"
         const val NAV_LENGTH = "handle_length_percent"
         const val NAV_THICKNESS = "handle_thickness_percent"
@@ -54,14 +55,33 @@ internal object Prefs {
         const val NAV_OPACITY_ANIMATION = "handle_opacity_animation"
         const val NAV_HIDE_HOME = "hide_handle_on_home"
         const val NAV_HIDE_PANEL = "hide_navigation_handle"
-        const val NAV_HIDE_RECENTS = "hide_handle_on_recents"
+        const val NAV_OVERVIEW_IOS_STYLE = "overview_ios_style"
         const val NAV_SHOW_LOCKSCREEN = "show_handle_on_lockscreen"
         const val NAV_TRANSPARENT_BACKGROUND = "transparent_background"
         const val NAV_BOTTOM_INSET_ENABLED = "bottom_inset_enabled"
         const val NAV_BOTTOM_INSET_MODE = "bottom_inset_global_mode"
         const val NAV_BOTTOM_INSET_DP = "bottom_inset_dp"
+        const val NAV_BOTTOM_INSET_RULES = "bottom_inset_rules"
+        const val NAV_LANDSCAPE_SAMPLING = "landscape_handle_local_sampling"
         const val NAV_OCR_HOLD_ENABLED = "ocr_handle_hold_enabled"
         const val NAV_OCR_HOLD_MS = "ocr_handle_hold_ms"
+        const val NAV_OCR_ACTION = "ocr_handle_action"
+        const val NAV_OCR_GOOGLE_SCREEN = "ocr_handle_google_screen"
+        const val NAV_TRANSITION_OPTIMIZATIONS = "transition_optimizations"
+        const val NAV_HANDLE_OPEN_START = "handle_open_width_start"
+        const val NAV_HANDLE_OPEN_END = "handle_open_width_end"
+        const val NAV_HANDLE_CLOSE_START = "handle_close_width_start"
+        const val NAV_HANDLE_CLOSE_END = "handle_close_width_end"
+        const val NAV_HANDLE_OPEN_CURVE = "handle_open_fade_curve"
+        const val NAV_HANDLE_CLOSE_CURVE = "handle_close_fade_curve"
+        const val NAV_HANDLE_OPEN_STRENGTH = "handle_open_fade_strength"
+        const val NAV_HANDLE_CLOSE_STRENGTH = "handle_close_fade_strength"
+        const val NAV_SIDE_BACK_MATERIAL = "side_back_material"
+        const val NAV_SIDE_BACK_LIVE_BACKGROUND = "side_back_live_background"
+        const val NAV_SIDE_BACK_BLUR_RADIUS = "side_back_blur_radius_dp"
+        const val NAV_SIDE_BACK_BLUR_TINT = "side_back_blur_tint_percent"
+        const val NAV_SIDE_BACK_MATERIAL_RADIUS = "side_back_material_radius_percent"
+        const val NAV_SIDE_BACK_MATERIAL_OPACITY = "side_back_material_opacity_percent"
         const val AGENT_TERMINAL_TOOLS = "agent_terminal_tools"
         const val AGENT_BROWSER_TOOLS = "agent_browser_tools"
         const val AGENT_DEVICE_DIRECT_TOOLS = "agent_device_direct_tools"
@@ -81,16 +101,21 @@ internal object Prefs {
             ASSISTANT_AUTO_CONFIG to false,
             GESTURE_BAR_CIRCLE_TO_SEARCH to true,
             DOUBLE_FINGER_CIRCLE_TO_SEARCH to false,
+            NAV_ENABLED to false,
             NAV_APPEARANCE_ENABLED to false,
             NAV_OPACITY_ENABLED to false,
             NAV_OPACITY_ANIMATION to true,
             NAV_HIDE_HOME to false,
             NAV_HIDE_PANEL to false,
-            NAV_HIDE_RECENTS to false,
+            NAV_OVERVIEW_IOS_STYLE to false,
             NAV_SHOW_LOCKSCREEN to false,
             NAV_TRANSPARENT_BACKGROUND to false,
             NAV_BOTTOM_INSET_ENABLED to false,
+            NAV_LANDSCAPE_SAMPLING to false,
             NAV_OCR_HOLD_ENABLED to false,
+            NAV_OCR_GOOGLE_SCREEN to false,
+            NAV_TRANSITION_OPTIMIZATIONS to false,
+            NAV_SIDE_BACK_LIVE_BACKGROUND to false,
             AGENT_TERMINAL_TOOLS to true,
             AGENT_BROWSER_TOOLS to true,
             AGENT_DEVICE_DIRECT_TOOLS to true,
