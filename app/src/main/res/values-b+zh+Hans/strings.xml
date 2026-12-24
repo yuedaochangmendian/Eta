@@ -1901,4 +1901,12 @@
   <string name="navigation_inset_preset_no_change">没有需要更新的留白规则，或保存失败。</string>
   <string name="navigation_bar_master_title">上滑时跟随应用</string>
   <string name="navigation_bar_master_summary">启用应用转场跟随，以及最近任务、锁屏、桌面和下拉面板的显隐控制。首次使用需在 LSPosed 勾选系统框架、系统界面和系统桌面，并重启手机。</string>
+  <string name="navigation_bar_section_long_press">长按小横条</string>
+  <string name="navigation_bar_hold_enabled">自定义长按时间</string>
+  <string name="navigation_bar_hold_enabled_summary">长按操作和时长均需在系统设置中开启长按小横条唤醒小布识屏。</string>
+  <string name="navigation_bar_hold_duration">长按触发时间</string>
+  <string name="navigation_bar_hold_duration_summary">从按下小横条到触发所选操作的时间。</string>
+  <string name="navigation_bar_scope_hint">需在 LSPosed 中启用系统界面作用域并重启系统界面；应用转场还需启用系统框架和系统桌面作用域并完整重启。</string>
+  <string name="navigation_bar_framework_disconnected">连接 LSPosed 框架后可修改这些设置。</string>
+  <string name="navigation_bar_unit_ms">毫秒</string>
 </resources>

@@ -78,6 +78,7 @@ public final class NavigationFollowModule extends XposedModule {
         } else DiagnosticReporter.report(DiagnosticPoint.NAVIGATION_INSET, DiagnosticPoint.State.UNSUPPORTED);
         background = new NativeNavigationBackground(this);
         background.install(param.getClassLoader());
+        new NativeNavigationOcrHold(this).install(param.getClassLoader());
         observeBackGesture();
         NativeBackGestureMaterial.install(this, param.getClassLoader(), () -> backGesture);
     }

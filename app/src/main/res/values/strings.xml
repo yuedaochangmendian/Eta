@@ -1922,4 +1922,12 @@
   <string name="navigation_inset_preset_no_change">No inset rules need updating, or saving failed.</string>
   <string name="navigation_bar_master_title">Follow app transitions</string>
   <string name="navigation_bar_master_summary">Enable app transition follow, overview/lockscreen/home visibility control. First use requires System framework, SystemUI and Launcher scopes in LSPosed, then reboot.</string>
+  <string name="navigation_bar_section_long_press">Handle long press</string>
+  <string name="navigation_bar_hold_enabled">Customize long-press time</string>
+  <string name="navigation_bar_hold_enabled_summary">Long-press actions and timing require enabling gesture-bar long press OCR in system settings first.</string>
+  <string name="navigation_bar_hold_duration">Long-press trigger time</string>
+  <string name="navigation_bar_hold_duration_summary">Time from pressing the handle to triggering the selected action.</string>
+  <string name="navigation_bar_scope_hint">Enable the SystemUI scope in LSPosed and restart SystemUI. App transitions also require the System framework and Launcher scopes plus a full reboot.</string>
+  <string name="navigation_bar_framework_disconnected">Connect to the LSPosed framework to modify these settings.</string>
+  <string name="navigation_bar_unit_ms">ms</string>
 </resources>

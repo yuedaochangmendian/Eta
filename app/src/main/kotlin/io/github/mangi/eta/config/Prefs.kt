@@ -63,6 +63,8 @@ internal object Prefs {
         const val NAV_BOTTOM_INSET_DP = "bottom_inset_dp"
         const val NAV_BOTTOM_INSET_RULES = "bottom_inset_rules"
         const val NAV_LANDSCAPE_SAMPLING = "landscape_handle_local_sampling"
+        const val NAV_OCR_HOLD_ENABLED = "ocr_handle_hold_enabled"
+        const val NAV_OCR_HOLD_MS = "ocr_handle_hold_ms"
         const val NAV_TRANSITION_OPTIMIZATIONS = "transition_optimizations"
         const val NAV_HANDLE_OPEN_START = "handle_open_width_start"
         const val NAV_HANDLE_OPEN_END = "handle_open_width_end"
@@ -108,6 +110,7 @@ internal object Prefs {
             NAV_TRANSPARENT_BACKGROUND to false,
             NAV_BOTTOM_INSET_ENABLED to false,
             NAV_LANDSCAPE_SAMPLING to false,
+            NAV_OCR_HOLD_ENABLED to false,
             NAV_TRANSITION_OPTIMIZATIONS to false,
             NAV_SIDE_BACK_LIVE_BACKGROUND to false,
             AGENT_TERMINAL_TOOLS to true,

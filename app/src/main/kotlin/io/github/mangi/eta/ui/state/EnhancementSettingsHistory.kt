@@ -61,6 +61,7 @@ internal class EnhancementSettingsHistory(context: Context) {
             Prefs.Keys.NAV_IDLE_DELAY to 20,
             Prefs.Keys.NAV_BOTTOM_INSET_MODE to 0,
             Prefs.Keys.NAV_BOTTOM_INSET_DP to 0,
+            Prefs.Keys.NAV_OCR_HOLD_MS to 800,
             Prefs.Keys.NAV_HANDLE_OPEN_START to 45,
             Prefs.Keys.NAV_HANDLE_OPEN_END to 90,
             Prefs.Keys.NAV_HANDLE_CLOSE_START to 90,

@@ -152,6 +152,7 @@ internal fun NavigationBarSettingsScreen(onBack: () -> Unit) {
 
     val colorLabelFollowSystem = stringResource(R.string.navigation_bar_color_follow_system)
     val unitSeconds = stringResource(R.string.navigation_bar_unit_seconds)
+    val unitMs = stringResource(R.string.navigation_bar_unit_ms)
     val unitDp = stringResource(R.string.navigation_bar_unit_dp)
     fun colorLabel(key: String): String {
         val stored = NavigationAppearance.storedColor(values, key)
@@ -639,6 +640,44 @@ internal fun NavigationBarSettingsScreen(onBack: () -> Unit) {
             }
         }
 
+        item(key = "navigation_long_press") {
+            SmallTitle(stringResource(R.string.navigation_bar_section_long_press))
+            Card(
+                modifier = Modifier
+                    .padding(horizontal = 12.dp)
+                    .padding(bottom = 12.dp),
+            ) {
+                val holdEnabled = Prefs.isEnabledValue(values, Prefs.Keys.NAV_OCR_HOLD_ENABLED)
+                SwitchPreference(
+                    title = stringResource(R.string.navigation_bar_hold_enabled),
+                    summary = stringResource(R.string.navigation_bar_hold_enabled_summary),
+                    checked = holdEnabled,
+                    onCheckedChange = { commitBoolean(Prefs.Keys.NAV_OCR_HOLD_ENABLED, it) },
+                    enabled = editable,
+                )
+                AnimatedVisibility(visible = holdEnabled) {
+                    NavigationSliderRow(
+                        title = stringResource(R.string.navigation_bar_hold_duration),
+                        summary = stringResource(R.string.navigation_bar_hold_duration_summary),
+                        value = navigationIntValue(values, Prefs.Keys.NAV_OCR_HOLD_MS, 800),
+                        min = 400,
+                        max = 2000,
+                        step = 50,
+                        enabled = editable,
+                        format = { "$it $unitMs" },
+                        onCommit = { commitInt(Prefs.Keys.NAV_OCR_HOLD_MS, it) },
+                    )
+                }
+            }
+            FooterHint(
+                text = stringResource(
+                    if (editable) R.string.navigation_bar_scope_hint
+                    else R.string.navigation_bar_framework_disconnected,
+                ),
+                modifier = Modifier.padding(horizontal = 12.dp),
+            )
+        }
+
     }
 }
 
@@ -722,6 +761,7 @@ private fun initialNavigationValues(
     values[Prefs.Keys.NAV_IDLE_DELAY] = history.intValue(Prefs.Keys.NAV_IDLE_DELAY, 20)
     values[Prefs.Keys.NAV_BOTTOM_INSET_MODE] = history.intValue(Prefs.Keys.NAV_BOTTOM_INSET_MODE, 0)
     values[Prefs.Keys.NAV_BOTTOM_INSET_DP] = history.intValue(Prefs.Keys.NAV_BOTTOM_INSET_DP, 0)
+    values[Prefs.Keys.NAV_OCR_HOLD_MS] = history.intValue(Prefs.Keys.NAV_OCR_HOLD_MS, 800)
     values[Prefs.Keys.NAV_HANDLE_OPEN_START] = history.intValue(Prefs.Keys.NAV_HANDLE_OPEN_START, 45)
     values[Prefs.Keys.NAV_HANDLE_OPEN_END] = history.intValue(Prefs.Keys.NAV_HANDLE_OPEN_END, 90)
     values[Prefs.Keys.NAV_HANDLE_CLOSE_START] = history.intValue(Prefs.Keys.NAV_HANDLE_CLOSE_START, 90)
@@ -752,6 +792,7 @@ private val NAV_UI_BOOLEAN_KEYS = setOf(
     Prefs.Keys.NAV_TRANSPARENT_BACKGROUND,
     Prefs.Keys.NAV_BOTTOM_INSET_ENABLED,
     Prefs.Keys.NAV_LANDSCAPE_SAMPLING,
+    Prefs.Keys.NAV_OCR_HOLD_ENABLED,
     Prefs.Keys.NAV_TRANSITION_OPTIMIZATIONS,
     Prefs.Keys.NAV_SIDE_BACK_LIVE_BACKGROUND,
 )
