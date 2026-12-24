@@ -57,7 +57,6 @@ public final class NavigationFollowModule extends XposedModule {
         initialized = true;
         NativeNavigationSnapshotExclusions.install(this, param.getClassLoader());
         NativeNavigationWindowInsets.install(this, param.getClassLoader());
-        NativeGoogleSearch.install(this, param.getClassLoader());
         install(param.getClassLoader(), DiagnosticPoint.NAVIGATION_FOLLOW);
     }
 
@@ -79,8 +78,6 @@ public final class NavigationFollowModule extends XposedModule {
         } else DiagnosticReporter.report(DiagnosticPoint.NAVIGATION_INSET, DiagnosticPoint.State.UNSUPPORTED);
         background = new NativeNavigationBackground(this);
         background.install(param.getClassLoader());
-        new NativeNavigationOcrHold(this).install(param.getClassLoader());
-        new NativeNavigationOcrAction().install(this, param.getClassLoader());
         observeBackGesture();
         NativeBackGestureMaterial.install(this, param.getClassLoader(), () -> backGesture);
     }

@@ -152,4 +152,4 @@ GitHub 的实际制品域名不可达或较慢时，安装器可能通过 `gh-pr
 
 ## ColorOS-Enhance 导航小横条控制
 
-Eta 的 ColorOS 导航小横条外观、不透明度、显示场景与长按时间功能移植自 [ColorOS-Enhance / ColorOS++](https://github.com/Howard-Tse/ColorOS-Enhance)，版权归 © 2026 Howard，采用 [MIT License](https://github.com/Howard-Tse/ColorOS-Enhance/blob/main/LICENSE)。相关 Kotlin 源文件保留移植说明，许可全文随 APK 保存在 [`assets/licenses/coloros-enhance-MIT.txt`](../app/src/main/assets/licenses/coloros-enhance-MIT.txt)。
+Eta 的 ColorOS 导航小横条外观、不透明度、显示场景、导航栏背景、底部 inset、侧滑返回材质与应用转场参数 Hook 移植自 [ColorOS-Enhance / ColorOS++](https://github.com/Howard-Tse/ColorOS-Enhance)，版权归 © 2026 Howard，采用 [MIT License](https://github.com/Howard-Tse/ColorOS-Enhance/blob/main/LICENSE)。相关 Java 源文件与设置页 Kotlin 代码保留移植说明，许可全文随 APK 保存在 [`assets/licenses/coloros-enhance-MIT.txt`](../app/src/main/assets/licenses/coloros-enhance-MIT.txt)。圈定即搜（含手势条长按识别）沿用 Eta 原有实现，不属于移植范围。

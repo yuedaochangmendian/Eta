@@ -26,7 +26,6 @@ import io.github.mangi.eta.EtaApp
 import io.github.mangi.eta.R
 import io.github.mangi.eta.config.Prefs
 import io.github.mangi.eta.hook.navigation.NavigationAppearance
-import io.github.mangi.eta.hook.navigation.NavigationLongPress
 import io.github.mangi.eta.hook.navigation.NavigationTransitionMotion
 import io.github.mangi.eta.ui.components.DialogActions
 import io.github.mangi.eta.ui.components.FooterHint
@@ -134,11 +133,6 @@ internal fun NavigationBarSettingsScreen(onBack: () -> Unit) {
         commitInt(key, value)
     }
 
-    fun commitLongPressAction(index: Int) {
-        commitInt(Prefs.Keys.NAV_OCR_ACTION, index)
-        commitBoolean(Prefs.Keys.GESTURE_BAR_CIRCLE_TO_SEARCH, index == 1)
-    }
-
     fun commitString(key: String, value: String) {
         val target = prefs ?: return
         if (commitPrefString(target, key, value)) {
@@ -158,7 +152,6 @@ internal fun NavigationBarSettingsScreen(onBack: () -> Unit) {
 
     val colorLabelFollowSystem = stringResource(R.string.navigation_bar_color_follow_system)
     val unitSeconds = stringResource(R.string.navigation_bar_unit_seconds)
-    val unitMs = stringResource(R.string.navigation_bar_unit_ms)
     val unitDp = stringResource(R.string.navigation_bar_unit_dp)
     fun colorLabel(key: String): String {
         val stored = NavigationAppearance.storedColor(values, key)
@@ -646,66 +639,6 @@ internal fun NavigationBarSettingsScreen(onBack: () -> Unit) {
             }
         }
 
-        item(key = "navigation_long_press") {
-            SmallTitle(stringResource(R.string.navigation_bar_section_long_press))
-            Card(
-                modifier = Modifier
-                    .padding(horizontal = 12.dp)
-                    .padding(bottom = 12.dp),
-            ) {
-                val action = NavigationLongPress.action(values)
-                GlassDropdownPreference(
-                    title = stringResource(R.string.navigation_bar_long_press_action),
-                    items = listOf(
-                        stringResource(R.string.navigation_bar_action_stock),
-                        stringResource(R.string.navigation_bar_action_search),
-                        stringResource(R.string.navigation_bar_action_assist),
-                        stringResource(R.string.navigation_bar_action_google),
-                    ),
-                    selectedIndex = action.coerceIn(0, 3),
-                    backdrop = currentGlassOverlayBackdrop(),
-                    enabled = editable,
-                    onSelectedIndexChange = { commitLongPressAction(it) },
-                )
-                if (action == 3) {
-                    SwitchPreference(
-                        title = stringResource(R.string.navigation_bar_google_screen),
-                        summary = stringResource(R.string.navigation_bar_google_screen_summary),
-                        checked = Prefs.isEnabledValue(values, Prefs.Keys.NAV_OCR_GOOGLE_SCREEN),
-                        onCheckedChange = { commitBoolean(Prefs.Keys.NAV_OCR_GOOGLE_SCREEN, it) },
-                        enabled = editable,
-                    )
-                }
-                val holdEnabled = Prefs.isEnabledValue(values, Prefs.Keys.NAV_OCR_HOLD_ENABLED)
-                SwitchPreference(
-                    title = stringResource(R.string.navigation_bar_hold_enabled),
-                    summary = stringResource(R.string.navigation_bar_hold_enabled_summary),
-                    checked = holdEnabled,
-                    onCheckedChange = { commitBoolean(Prefs.Keys.NAV_OCR_HOLD_ENABLED, it) },
-                    enabled = editable,
-                )
-                AnimatedVisibility(visible = holdEnabled) {
-                    NavigationSliderRow(
-                        title = stringResource(R.string.navigation_bar_hold_duration),
-                        summary = stringResource(R.string.navigation_bar_hold_duration_summary),
-                        value = navigationIntValue(values, Prefs.Keys.NAV_OCR_HOLD_MS, 800),
-                        min = 400,
-                        max = 2000,
-                        step = 50,
-                        enabled = editable,
-                        format = { "$it $unitMs" },
-                        onCommit = { commitInt(Prefs.Keys.NAV_OCR_HOLD_MS, it) },
-                    )
-                }
-            }
-            FooterHint(
-                text = stringResource(
-                    if (editable) R.string.navigation_bar_scope_hint
-                    else R.string.navigation_bar_framework_disconnected,
-                ),
-                modifier = Modifier.padding(horizontal = 12.dp),
-            )
-        }
     }
 }
 
@@ -789,8 +722,6 @@ private fun initialNavigationValues(
     values[Prefs.Keys.NAV_IDLE_DELAY] = history.intValue(Prefs.Keys.NAV_IDLE_DELAY, 20)
     values[Prefs.Keys.NAV_BOTTOM_INSET_MODE] = history.intValue(Prefs.Keys.NAV_BOTTOM_INSET_MODE, 0)
     values[Prefs.Keys.NAV_BOTTOM_INSET_DP] = history.intValue(Prefs.Keys.NAV_BOTTOM_INSET_DP, 0)
-    values[Prefs.Keys.NAV_OCR_HOLD_MS] = history.intValue(Prefs.Keys.NAV_OCR_HOLD_MS, 800)
-    values[Prefs.Keys.NAV_OCR_ACTION] = history.intValue(Prefs.Keys.NAV_OCR_ACTION, 1)
     values[Prefs.Keys.NAV_HANDLE_OPEN_START] = history.intValue(Prefs.Keys.NAV_HANDLE_OPEN_START, 45)
     values[Prefs.Keys.NAV_HANDLE_OPEN_END] = history.intValue(Prefs.Keys.NAV_HANDLE_OPEN_END, 90)
     values[Prefs.Keys.NAV_HANDLE_CLOSE_START] = history.intValue(Prefs.Keys.NAV_HANDLE_CLOSE_START, 90)
@@ -821,8 +752,6 @@ private val NAV_UI_BOOLEAN_KEYS = setOf(
     Prefs.Keys.NAV_TRANSPARENT_BACKGROUND,
     Prefs.Keys.NAV_BOTTOM_INSET_ENABLED,
     Prefs.Keys.NAV_LANDSCAPE_SAMPLING,
-    Prefs.Keys.NAV_OCR_HOLD_ENABLED,
-    Prefs.Keys.NAV_OCR_GOOGLE_SCREEN,
     Prefs.Keys.NAV_TRANSITION_OPTIMIZATIONS,
     Prefs.Keys.NAV_SIDE_BACK_LIVE_BACKGROUND,
 )
@@ -835,4 +764,3 @@ private fun commitPrefInt(prefs: SharedPreferences, key: String, value: Int): Bo
 
 private fun commitPrefString(prefs: SharedPreferences, key: String, value: String): Boolean =
     runCatching { prefs.edit().putString(key, value).commit() }.getOrDefault(false)
-

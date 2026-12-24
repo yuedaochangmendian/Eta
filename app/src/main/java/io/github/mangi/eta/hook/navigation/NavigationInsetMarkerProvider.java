@@ -1,5 +1,7 @@
 package io.github.mangi.eta.hook.navigation;
 
+import io.github.mangi.eta.BuildConfig;
+
 import android.content.ContentProvider;
 import android.content.ContentResolver;
 import android.content.ContentValues;
@@ -17,7 +19,7 @@ import java.util.List;
 
 /** Exchanges control markers with WindowManager and explicit Activity selections with SystemUI. */
 public final class NavigationInsetMarkerProvider extends ContentProvider {
-    static final Uri URI = Uri.parse("content://" + "io.github.mangi.eta" + ".navigation_inset_marker");
+    static final Uri URI = Uri.parse("content://" + BuildConfig.APPLICATION_ID + ".navigation_inset_marker");
     static final Uri ACTIVITY_CAPTURE = URI.buildUpon().appendPath("activity_capture").build();
     static final Uri FOOTER_FILL = URI.buildUpon().appendPath("footer_fill").build();
     private static final long CAPTURE_MS = 120_000;

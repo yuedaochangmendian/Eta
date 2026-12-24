@@ -27,8 +27,6 @@ class PrefsDefaultsTest {
                 Prefs.Keys.NAV_TRANSPARENT_BACKGROUND to false,
                 Prefs.Keys.NAV_BOTTOM_INSET_ENABLED to false,
                 Prefs.Keys.NAV_LANDSCAPE_SAMPLING to false,
-                Prefs.Keys.NAV_OCR_HOLD_ENABLED to false,
-                Prefs.Keys.NAV_OCR_GOOGLE_SCREEN to false,
                 Prefs.Keys.NAV_TRANSITION_OPTIMIZATIONS to false,
                 Prefs.Keys.NAV_SIDE_BACK_LIVE_BACKGROUND to false,
                 Prefs.Keys.AGENT_TERMINAL_TOOLS to true,

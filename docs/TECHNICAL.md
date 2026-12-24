@@ -84,6 +84,8 @@ adb shell settings delete global eta_app_signer_sha256
 
 拦截底部手势条长按触发的 OPPO OCR 识屏，通过 binder 直接调用 `contextual_search` 服务触发一圈即搜。
 
+ColorOS 导航小横条的外观、不透明度、显示场景、导航栏背景、底部 inset、侧滑返回材质与应用转场参数由第二个 libxposed 入口 `NavigationFollowModule` 在 SystemUI、系统框架与桌面进程挂载（移植自 ColorOS-Enhance / ColorOS++，MIT）。它只调整外观与转场参数，不接管圈定即搜的长按识别，后者仍使用上面的 Eta 原实现。
+
 ## ColorDirectService
 
 在 `com.coloros.directui.ui.CollectInfoActivity` 中按 `Intent → void` 签名和输入诊断字符串定位识屏入口，不依赖混淆方法名。读取 `startInfo.directExt` 中的 `fingerTrigger` 与 `touchInfo.fingerCount`，确认是双指识屏后，直接调用 `contextual_search` 服务触发一圈即搜，并关闭系统识屏页面；调用失败才回退原逻辑。
