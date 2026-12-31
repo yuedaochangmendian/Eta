@@ -32,6 +32,10 @@ internal object Prefs {
 
     private const val LOCAL_AGENT_GROUP = "eta_agent_preferences"
 
+    /** 旧版 ColorOS++ 长按动作设置留下的键（恢复 Eta 原实现后不再使用）。 */
+    private const val LEGACY_NAV_OCR_ACTION = "ocr_handle_action"
+    private const val LEGACY_NAV_OCR_GOOGLE_SCREEN = "ocr_handle_google_screen"
+
     /** 所有功能开关 key。默认值按功能风险独立定义。 */
     object Keys {
         const val POWER_KEY_ASSISTANT_TARGET = "power_key_assistant_target"
@@ -245,7 +249,54 @@ internal object Prefs {
         }
         val default = Keys.BOOLEAN_DEFAULTS[key] ?: true
         val preferences = if (key in Keys.LOCAL_AGENT_KEYS) localAgent ?: remote else remote
+        if (key == Keys.GESTURE_BAR_CIRCLE_TO_SEARCH &&
+            preferences != null &&
+            legacyNavigationActionLeftDisabledCircleToSearch(preferences)
+        ) {
+            return true
+        }
         return preferences?.getBoolean(key, default) ?: default
+    }
+
+    /**
+     * 旧版「长按操作」选择会把 [Keys.GESTURE_BAR_CIRCLE_TO_SEARCH] 同步成 `index == 1`，
+     * 选过「跟随系统 / 默认数字助理 / Google 独立搜索」时该开关被持久化为 false。
+     * 恢复 Eta 原有圈定即搜实现后，旧键残留不应继续关闭手势条长按；在 UI 迁移完成前
+     * 也按 Eta 的默认开启行为读取。
+     */
+    private fun legacyNavigationActionLeftDisabledCircleToSearch(preferences: SharedPreferences): Boolean {
+        val hasLegacy = runCatching { preferences.contains(LEGACY_NAV_OCR_ACTION) }.getOrDefault(false)
+        if (!hasLegacy) return false
+        val stored = runCatching {
+            preferences.getBoolean(Keys.GESTURE_BAR_CIRCLE_TO_SEARCH, true)
+        }.getOrDefault(true)
+        if (stored) return false
+        val action = runCatching { preferences.getInt(LEGACY_NAV_OCR_ACTION, -1) }.getOrDefault(-1)
+        return action != 1
+    }
+
+    /**
+     * UI 进程在绑定 XposedService 后执行一次性迁移：清理旧 ColorOS++ 长按动作偏好，
+     * 若旧选项曾把 Eta「手势条长按」开关写成 false，则恢复为 true，让圈定即搜重新生效。
+     */
+    fun migrateLegacyNavigationPreferences(service: XposedService?) {
+        val preferences = remotePreferencesForUi(service) ?: return
+        migrateLegacyNavigationPreferences(preferences)
+    }
+
+    internal fun migrateLegacyNavigationPreferences(preferences: SharedPreferences?) {
+        if (preferences == null) return
+        val hasLegacy = runCatching { preferences.contains(LEGACY_NAV_OCR_ACTION) }.getOrDefault(false)
+        if (!hasLegacy) return
+        val action = runCatching { preferences.getInt(LEGACY_NAV_OCR_ACTION, -1) }.getOrDefault(-1)
+        val stored = runCatching {
+            preferences.getBoolean(Keys.GESTURE_BAR_CIRCLE_TO_SEARCH, true)
+        }.getOrDefault(true)
+        val editor = preferences.edit().remove(LEGACY_NAV_OCR_ACTION).remove(LEGACY_NAV_OCR_GOOGLE_SCREEN)
+        if (!stored && action != 1) {
+            editor.putBoolean(Keys.GESTURE_BAR_CIRCLE_TO_SEARCH, true)
+        }
+        runCatching { editor.commit() }
     }
 
     fun getString(key: String, defaultValue: String = ""): String {

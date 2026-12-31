@@ -50,6 +50,7 @@ class EtaApp : Application(), XposedServiceHelper.OnServiceListener {
     override fun onServiceBind(service: XposedService) {
         serviceInstance = service
         Prefs.reconcileAgentPreferences(service)
+        Prefs.migrateLegacyNavigationPreferences(service)
         dispatch(service)
     }
 
